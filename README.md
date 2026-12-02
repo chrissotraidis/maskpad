@@ -245,10 +245,9 @@ with your device, its OS version and the steps that led to it.
 
 ## License
 
-Each upstream component retains its own license and copyright. MaskPad-owned
-integration code, scripts, documentation, artwork, and original patch content
-are publicly readable but currently carry no license grant. MaskPad is
-therefore source-available, not broadly redistributable open source. See
+Each upstream component retains its own license and copyright. MaskPad's own
+integration code, scripts, documentation, artwork and original patch content
+are released under the [MIT License](LICENSE). See
 [RIGHTS_AND_LICENSES.md](RIGHTS_AND_LICENSES.md).
 
 This project builds on 2 Ship 2 Harkinian, libultraship, ZAPDTR, OTRExporter,

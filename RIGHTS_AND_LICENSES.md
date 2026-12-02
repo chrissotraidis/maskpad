@@ -1,16 +1,9 @@
 # Rights and licensing boundary
 
-Copyright (c) 2026 Chris Sotraidis. All rights reserved.
-
-Unless a file says otherwise, no license is granted for MaskPad-owned
-integration code, scripts, documentation, artwork, or original patch content.
-Public access to this repository does not change that default.
-
-The build, packaging, and installation commands document the maintainer's
-validated process. They do not independently grant permission to copy,
-modify, redistribute, or distribute binaries containing MaskPad-owned work.
-Contact the maintainer before using that work beyond GitHub's public
-repository functionality.
+MaskPad-owned integration code, scripts, documentation, artwork and original
+patch content are released under the [MIT License](LICENSE). The license
+covers only that work. It grants no rights to third-party projects or game
+content.
 
 MaskPad builds against pinned third-party projects, including 2 Ship 2
 Harkinian, libultraship, ZAPDTR, OTRExporter, SDL, and their dependencies.
