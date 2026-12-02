@@ -11,6 +11,41 @@
 
 No ROM is needed to compile the app or create the ROM-free `2ship.o2r`.
 
+Install the host build dependencies:
+
+```sh
+brew install cmake ninja pkgconf sdl2 glew nlohmann-json libpng libzip \
+  tinyxml2 libogg libvorbis opus opusfile sdl2_net
+```
+
+## Quick start
+
+```sh
+git clone https://github.com/chrissotraidis/maskpad.git
+cd maskpad
+
+scripts/clone-sources.sh
+scripts/apply-patches.sh
+
+# Simulator
+scripts/configure-ios.sh --simulator
+scripts/build-ios.sh --simulator
+
+# Generic unsigned iPhoneOS build
+scripts/configure-ios.sh --device
+scripts/build-ios.sh --device
+```
+
+The default products are:
+
+```text
+build-ios-simulator/mm/Release-iphonesimulator/MaskPad.app
+build-ios-device/mm/Release-iphoneos/MaskPad.app
+```
+
+For a personal build in one command, see [install-ipa.md](install-ipa.md).
+Before sharing a build, follow the [release checklist](release-checklist.md).
+
 ## Reconstruct the exact source
 
 ```sh
@@ -101,3 +136,46 @@ or an exact reverse-check match. `scripts/verify-release.sh` requires every
 patch to reverse-apply against the tested checkout and every overlay to match.
 This prevents a locally edited disposable source tree from becoming the only
 copy of a fix.
+
+## Reproducible and ROM-free
+
+```mermaid
+flowchart LR
+    A["MaskPad scripts"] --> B["Pinned official source"]
+    B --> C["Maintained iOS patches"]
+    C --> D["ROM-free app or unsigned IPA"]
+    E["Your supported ROM"] --> F["Files-visible app folder"]
+    D --> G["Local extraction"]
+    F --> G
+    G --> H["Local mm.o2r and gameplay"]
+```
+
+The compile never reads your ROM. MaskPad pins 2S2H and each relevant
+submodule, disables upstream push URLs, applies maintained patches, and
+generates the ROM-free `2ship.o2r`. Your ROM is introduced only after app
+installation.
+
+Releases publish no IPA. The packaging step is for your own local builds.
+The IPA contains the project rights notice and discovered third-party license
+files. It contains no maintainer certificate, provisioning profile, ROM, or
+generated `mm.o2r`, and must be re-signed before standard-device installation.
+
+## Project map
+
+| Path | Purpose |
+|---|---|
+| [`scripts/clone-sources.sh`](../scripts/clone-sources.sh) | Fetch and assert pinned upstream revisions |
+| [`scripts/build-ios.sh`](../scripts/build-ios.sh) | Build the configured Simulator or device target |
+| [`scripts/package-unsigned-ipa.sh`](../scripts/package-unsigned-ipa.sh) | Unsigned IPA plus game-data and license audit |
+| [`scripts/check-repo-safety.sh`](../scripts/check-repo-safety.sh) | Fast tracked-asset, history, script, patch, link, and credential gate |
+| [`patches/`](../patches/) | MaskPad changes replayed onto pinned upstream source |
+| [`docs/building.md`](building.md) | Full build, installation, signing, and packaging guide |
+| [`docs/install-ipa.md`](install-ipa.md) | Personal re-signing and installation guide |
+| [`docs/controls.md`](controls.md) | Touch mapping, editor, Z latch, and native HUD contract |
+| [`docs/touch-control-transparency.md`](touch-control-transparency.md) | Persisted opacity setting and visual behavior |
+| [`docs/testing.md`](testing.md) | Exact Simulator, gameplay, build, and package evidence |
+| [`docs/release-checklist.md`](release-checklist.md) | Source and IPA publication gates |
+| [`docs/remaining-work.md`](remaining-work.md) | Evidence ledger and remaining physical gates |
+
+Generated source trees, builds, artifacts, ROMs, and ROM-derived archives are
+ignored and must never be committed.

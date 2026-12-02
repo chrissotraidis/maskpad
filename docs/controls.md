@@ -27,6 +27,25 @@ UIKit-to-SDL transition, and the user-data-gated gameplay suite observes the
 real 2S2H N64 input state for the D-pad, C buttons, L, R, and Z latch on both
 representative iPhone and iPad Simulators.
 
+## Controllers and auto-hide
+
+**Auto-hide Touch Controls with Controller** (on unless you saved another
+choice) hides the gameplay controls while a controller with a stick, face
+buttons and Start is assigned to player 1, and restores them when it leaves.
+While the controls are hidden, **Show Touch Controls** brings them back at once,
+even with a controller connected, and turns auto-hide off until you turn it on
+again.
+
+MaskPad keeps 2S2H/libultraship's SDL2 controller manager and per-port mapping
+model. It reconciles SDL instance IDs and handles at startup, controller
+add/remove/remap events, foreground resume, and a bounded active check. Valid
+controllers keep their port. Stale handles are closed and cannot be polled.
+The sole returning controller reclaims port 1, and additional controllers take
+the next free port without moving port 1. The deterministic regression covers
+missed removal with held button/axis state and foreground recovery. Physical
+Bluetooth, wired, natural-sleep, full-mapping, and two-controller acceptance
+remain hardware gates.
+
 ## Custom layout
 
 Open `•••`, then **Settings → Controls → Customize Touch Layout**.

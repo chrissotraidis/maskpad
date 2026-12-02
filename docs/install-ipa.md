@@ -8,6 +8,15 @@ The IPA does not include a ROM or generated game data; you import your own ROM
 in the app. It does contain code compiled from the 2 Ship 2 Harkinian
 decompilation, so keep your personal build private and do not share it.
 
+## Install options
+
+| Option | Status | What to do |
+|---|---|---|
+| Make your own IPA with PadMint | **Available** | On an Apple Silicon Mac, or on [GitHub's free Mac](https://github.com/chrissotraidis/padmint#github-cloud-build-no-mac-needed) without one, [PadMint](https://github.com/chrissotraidis/padmint/releases/latest) builds MaskPad from this repository's latest release and saves an unsigned IPA. Install it with AltStore Classic, SideStore or Sideloadly. See [Get started](../README.md#get-started). |
+| Local Simulator build | **Verified** | Best for development, import-flow checks, and UI testing. |
+| Local iPad build | **Verified locally** | Configure your own Apple development team and bundle identifier before installation. |
+| App Store / TestFlight | **Not announced** | No listing or public TestFlight currently exists. |
+
 ## Build and package
 
 Install the requirements in [building.md](building.md), then run one command
